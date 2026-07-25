@@ -1,6 +1,7 @@
 <div align="center">
-  <img src="assets/ferrumtty-icon.png" width="168" alt="FerrumTTY 图标">
-  <h1>FerrumTTY</h1>
+  <img src="assets/fernomade-icon.png" width="168" alt="FerNomade 图标">
+  <h1>FerNomade</h1>
+  <p><strong>/fɛʁ.nɔ.mad/</strong> — 源自法语 <em>fer</em>（铁）与 <em>nomade</em>（漫游的）。</p>
   <p><strong>面向标准 mosh-server 的纯 Rust Mosh 客户端。</strong></p>
 
   <p>
@@ -13,10 +14,10 @@
   <p><a href="README.md">English</a> · 简体中文</p>
 </div>
 
-**FerrumTTY 是独立实现的纯 Rust [Mosh](https://mosh.org/) 客户端。**
+**FerNomade 是独立实现的纯 Rust [Mosh](https://mosh.org/) 客户端。**
 它直接使用标准 Mosh 线协议连接未经修改的 `mosh-server`，覆盖
 AES-128-OCB3 认证数据报、状态同步、分片、确认、网络漫游和终端绘制指令。
-FerrumTTY 本身不包含 SSH 客户端或 Mosh 服务端。
+FerNomade 本身不包含 SSH 客户端或 Mosh 服务端。
 
 它适合两类使用方式：
 
@@ -29,15 +30,15 @@ FerrumTTY 本身不包含 SSH 客户端或 Mosh 服务端。
 
 ## Mosh 兼容性
 
-FerrumTTY 所处的位置与传统 `mosh-client` 可执行程序相同。SSH 仅用于启动
-远端服务并取得 `MOSH CONNECT` 返回的端口与会话密钥；随后 FerrumTTY 通过
+FerNomade 所处的位置与传统 `mosh-client` 可执行程序相同。SSH 仅用于启动
+远端服务并取得 `MOSH CONNECT` 返回的端口与会话密钥；随后 FerNomade 通过
 经过身份认证的 UDP 运行 Mosh 会话。
 
 ```text
 SSH 或宿主应用
       │  MOSH CONNECT <端口> <密钥>
       ▼
-FerrumTTY / mosh-client
+FerNomade / mosh-client
       │  基于认证 UDP 的 Mosh 协议
       ▼
 标准 mosh-server 1.4.x
@@ -47,14 +48,14 @@ FerrumTTY / mosh-client
 未经修改的 Debian `mosh-server` 1.4.0 软件包；在实验室逐一留下记录前，
 其他 1.4.x 版本仍属于兼容目标，而不是已经验证的版本。
 
-发布归档同时提供 `ferrumtty` 和名为 `mosh-client` 的兼容副本，便于接入
+发布归档同时提供 `fernomade` 和名为 `mosh-client` 的兼容副本，便于接入
 依赖该可执行文件名的 SSH 启动器与终端应用。终端模拟器等宿主也可以直接
 嵌入可复用的运行时。
 
-## 为什么选择 FerrumTTY？
+## 为什么选择 FerNomade？
 
 移动网络、不稳定的无线网络、VPN 切换和系统休眠恢复，往往正是传统远程
-终端体验最差的场景。FerrumTTY 通过经过身份认证的 UDP 同步终端状态，
+终端体验最差的场景。FerNomade 通过经过身份认证的 UDP 同步终端状态，
 而不是把整个会话当作一条脆弱的字节流。
 
 - **网络漫游：** 客户端地址或 UDP 源端口变化后继续会话。
@@ -66,12 +67,12 @@ FerrumTTY / mosh-client
 
 ## 快速开始
 
-FerrumTTY 在标准服务端返回 UDP 端口和临时密钥后启动。SSH 命令、终端
+FerNomade 在标准服务端返回 UDP 端口和临时密钥后启动。SSH 命令、终端
 管理器或其他宿主应用均可负责这个启动过程。
 
 ```console
-$ cargo build --release --package ferrumtty-client
-$ MOSH_KEY='SESSION_KEY' ./target/release/ferrumtty SERVER_IP UDP_PORT
+$ cargo build --release --package fernomade-client
+$ MOSH_KEY='SESSION_KEY' ./target/release/fernomade SERVER_IP UDP_PORT
 ```
 
 启动器通常会获得如下形式的响应：
@@ -80,7 +81,7 @@ $ MOSH_KEY='SESSION_KEY' ./target/release/ferrumtty SERVER_IP UDP_PORT
 MOSH CONNECT 60001 SESSION_KEY
 ```
 
-请直接把端口和密钥交给 FerrumTTY，不要把密钥写入磁盘，也不要放入命令
+请直接把端口和密钥交给 FerNomade，不要把密钥写入磁盘，也不要放入命令
 行参数。
 
 ### 本地转义
@@ -95,7 +96,7 @@ MOSH CONNECT 60001 SESSION_KEY
 可以通过 `MOSH_ESCAPE_KEY` 设置一个字面 ASCII 字符作为本地命令前缀。
 可打印前缀遵循换行后识别的传统行为，控制字符前缀则可以直接识别。
 
-FerrumTTY 默认使用本地备用屏幕，以便退出后恢复原有终端内容。设置
+FerNomade 默认使用本地备用屏幕，以便退出后恢复原有终端内容。设置
 `MOSH_NO_TERM_INIT=1` 可保留当前屏幕。如果操作系统无法报告窗口尺寸，
 程序会使用合法的 `COLUMNS` 和 `LINES` 环境变量作为后备值。
 
@@ -130,7 +131,7 @@ FerrumTTY 默认使用本地备用屏幕，以便退出后恢复原有终端内�
 诊断不会包含会话密钥、输入、终端输出、认证明文或数据报内容；更高等级会在
 `-vvv` 饱和。
 
-在不使用 terminfo 的前提下，`-c` 必然是启发式结果。FerrumTTY 综合
+在不使用 terminfo 的前提下，`-c` 必然是启发式结果。FerNomade 综合
 `TERM`、`COLORTERM` 和平台报告的颜色能力，并对未知终端保守返回。POSIX
 客户端要求按 `LC_ALL`、`LC_CTYPE`、`LANG` 优先级选出的区域设置明确使用
 UTF-8。
@@ -145,27 +146,27 @@ UTF-8。
 
 | Crate | 职责 |
 | --- | --- |
-| `ferrumtty-wire` | 分片帧、有界 Protobuf 解码与压缩 |
-| `ferrumtty-crypto` | 会话密钥所有权与 OCB3 数据包封装 |
-| `ferrumtty-session` | 状态编号、确认、重放处理与重组 |
-| `ferrumtty-state` | 用于 SSP 历史重建的可克隆有界远端终端状态 |
-| `ferrumtty-runtime` | 确定性计时器、队列、重传与宿主动作 |
-| `ferrumtty-terminal` | 终端生命周期与输入编码 |
-| `ferrumtty-predict` | 非权威本地预测覆盖层 |
-| `ferrumtty-client` | UDP 与本地控制台命令行应用 |
-| `ferrumtty-lab` | 黑盒兼容探针与合成测试夹具 |
+| `fernomade-wire` | 分片帧、有界 Protobuf 解码与压缩 |
+| `fernomade-crypto` | 会话密钥所有权与 OCB3 数据包封装 |
+| `fernomade-session` | 状态编号、确认、重放处理与重组 |
+| `fernomade-state` | 用于 SSP 历史重建的可克隆有界远端终端状态 |
+| `fernomade-runtime` | 确定性计时器、队列、重传与宿主动作 |
+| `fernomade-terminal` | 终端生命周期与输入编码 |
+| `fernomade-predict` | 非权威本地预测覆盖层 |
+| `fernomade-client` | UDP 与本地控制台命令行应用 |
+| `fernomade-lab` | 黑盒兼容探针与合成测试夹具 |
 
 嵌入接口详见 [docs/EMBEDDING.md](docs/EMBEDDING.md)。
 
 ## 兼容性
 
-仓库内的实验室会验证 FerrumTTY 与 arm64 环境中的 Debian
+仓库内的实验室会验证 FerNomade 与 arm64 环境中的 Debian
 `mosh-server 1.4.0-1+b1`。测试覆盖双向状态交换、丢包、重传、乱序和
 UDP 重新绑定。
 
 ```console
-$ ./lab/verify-ferrumtty-to-standard-server.sh
-standard server exchanged FerrumTTY state: ... roamed=true
+$ ./lab/verify-fernomade-to-standard-server.sh
+standard server exchanged FerNomade state: ... roamed=true
 ```
 
 固定测试软件包和兼容声明的精确范围请参阅
@@ -185,7 +186,7 @@ $ cargo deny check
 运行真实 PTY 生命周期检查：
 
 ```console
-$ cargo build --package ferrumtty-client
+$ cargo build --package fernomade-client
 $ ./lab/verify-terminal-restoration.exp
 ```
 
@@ -195,7 +196,7 @@ $ ./lab/verify-terminal-restoration.exp
 $ ./scripts/package-release.sh 0.1.0 aarch64-apple-darwin
 ```
 
-归档包含 `ferrumtty`、`mosh-client` 兼容副本、许可证、版权声明、第三方
+归档包含 `fernomade`、`mosh-client` 兼容副本、许可证、版权声明、第三方
 通知和 SHA-256 校验和。
 
 ### GitHub 发布
@@ -204,7 +205,7 @@ $ ./scripts/package-release.sh 0.1.0 aarch64-apple-darwin
 x86_64/arm64 和 Windows x86_64 构建原生归档，随后自动创建 Release：
 
 ```console
-$ git tag -a v0.1.0 -m "FerrumTTY 0.1.0"
+$ git tag -a v0.1.0 -m "FerNomade 0.1.0"
 $ git push origin v0.1.0
 ```
 
@@ -222,6 +223,6 @@ Release 创建。
 
 ## 许可证与独立性
 
-FerrumTTY 采用 [GPL-3.0-only](LICENSE) 许可证。它是独立实现，
+FerNomade 采用 [GPL-3.0-only](LICENSE) 许可证。它是独立实现，
 与 Mosh 项目不存在关联，也未获得其认可。版权所有者的额外许可政策详见
 [项目治理文件](GOVERNANCE.md)。Mosh 是其相应权利人的注册商标。

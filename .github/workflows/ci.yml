@@ -26,8 +26,8 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          cargo build --release --locked --package ferrumtty-client
-          $executable = (Resolve-Path "target/release/ferrumtty.exe").Path
+          cargo build --release --locked --package fernomade-client
+          $executable = (Resolve-Path "target/release/fernomade.exe").Path
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $dumpbin = & $vswhere -latest -products * -find "**/Hostx64/x64/dumpbin.exe" |
             Select-Object -First 1

@@ -1,6 +1,7 @@
 <div align="center">
-  <img src="assets/ferrumtty-icon.png" width="168" alt="FerrumTTY icon">
-  <h1>FerrumTTY</h1>
+  <img src="assets/fernomade-icon.png" width="168" alt="FerNomade icon">
+  <h1>FerNomade</h1>
+  <p><strong>/fɛʁ.nɔ.mad/</strong> — from French <em>fer</em> (“iron”) and <em>nomade</em> (“nomadic”).</p>
   <p><strong>A pure-Rust Mosh client for stock mosh-server.</strong></p>
 
   <p>
@@ -13,7 +14,7 @@
   <p>English · <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
-**FerrumTTY is an independent, pure-Rust [Mosh](https://mosh.org/) client.** It
+**FerNomade is an independent, pure-Rust [Mosh](https://mosh.org/) client.** It
 speaks the standard Mosh wire protocol directly to an unmodified `mosh-server`,
 including AES-128-OCB3 authenticated datagrams, state synchronization,
 fragmentation, acknowledgements, roaming, and terminal paint instructions.
@@ -30,16 +31,16 @@ It is designed to be useful in two places:
 
 ## Mosh compatibility
 
-FerrumTTY occupies the same network-client position as the conventional
+FerNomade occupies the same network-client position as the conventional
 `mosh-client` executable. SSH is used only to start the remote server and obtain
-the `MOSH CONNECT` port and session key; FerrumTTY then runs the Mosh session
+the `MOSH CONNECT` port and session key; FerNomade then runs the Mosh session
 over authenticated UDP.
 
 ```text
 SSH or host application
         │  MOSH CONNECT <port> <key>
         ▼
-FerrumTTY / mosh-client
+FerNomade / mosh-client
         │  Mosh protocol over authenticated UDP
         ▼
 stock mosh-server 1.4.x
@@ -50,16 +51,16 @@ Automated black-box interoperability is presently pinned to the unmodified
 Debian `mosh-server` 1.4.0 package; other 1.4.x releases remain compatibility
 targets until individually recorded in the lab.
 
-Release archives include both `ferrumtty` and a `mosh-client`-named copy for
+Release archives include both `fernomade` and a `mosh-client`-named copy for
 SSH bootstrap tools and terminal applications that expect that executable
 name. The reusable runtime can also be embedded directly into applications
 such as terminal emulators.
 
-## Why FerrumTTY?
+## Why FerNomade?
 
 Remote shells tend to feel worst exactly when they matter most: on mobile
 networks, unstable Wi-Fi, VPN transitions, and machines waking from sleep.
-FerrumTTY synchronizes terminal state over authenticated UDP instead of treating
+FerNomade synchronizes terminal state over authenticated UDP instead of treating
 the session as one fragile byte stream.
 
 - **Roaming:** continue after the client address or UDP source port changes.
@@ -72,13 +73,13 @@ the session as one fragile byte stream.
 
 ## Quick start
 
-FerrumTTY starts after a standard server has supplied a UDP port and ephemeral
+FerNomade starts after a standard server has supplied a UDP port and ephemeral
 key. An SSH command, terminal manager, or another host application can perform
 that bootstrap.
 
 ```console
-$ cargo build --release --package ferrumtty-client
-$ MOSH_KEY='SESSION_KEY' ./target/release/ferrumtty SERVER_IP UDP_PORT
+$ cargo build --release --package fernomade-client
+$ MOSH_KEY='SESSION_KEY' ./target/release/fernomade SERVER_IP UDP_PORT
 ```
 
 For example, a bootstrap typically obtains a line shaped like:
@@ -87,7 +88,7 @@ For example, a bootstrap typically obtains a line shaped like:
 MOSH CONNECT 60001 SESSION_KEY
 ```
 
-Pass the port and key directly to FerrumTTY without writing the key to disk or
+Pass the port and key directly to FerNomade without writing the key to disk or
 placing it in command-line arguments.
 
 ### Local escape
@@ -103,7 +104,7 @@ Set `MOSH_ESCAPE_KEY` to one literal ASCII character to choose another local
 command prefix. Printable prefixes follow the conventional newline-prefix
 behavior; control-character prefixes are recognized directly.
 
-FerrumTTY uses the local alternate screen by default so the original terminal
+FerNomade uses the local alternate screen by default so the original terminal
 contents return after exit. Set `MOSH_NO_TERM_INIT=1` to keep the current screen.
 If the operating system cannot report the viewport, positive `COLUMNS` and
 `LINES` environment variables are used as a fallback.
@@ -141,7 +142,7 @@ metadata diagnostics respectively. Diagnostics never include session keys,
 input, terminal output, authenticated plaintext, or datagram contents. Higher
 levels saturate at `-vvv`.
 
-Without terminfo, `-c` is necessarily heuristic. FerrumTTY uses `TERM`,
+Without terminfo, `-c` is necessarily heuristic. FerNomade uses `TERM`,
 `COLORTERM`, and the platform-reported color capability; unknown terminals are
 reported conservatively. POSIX clients require the effective
 `LC_ALL`/`LC_CTYPE`/`LANG` locale to name UTF-8.
@@ -157,27 +158,27 @@ The workspace keeps protocol concerns separate from operating-system concerns:
 
 | Crate | Responsibility |
 | --- | --- |
-| `ferrumtty-wire` | Fragment framing, bounded Protobuf decoding, and compression |
-| `ferrumtty-crypto` | Session-key ownership and OCB3 packet envelopes |
-| `ferrumtty-session` | State numbers, acknowledgements, replay handling, and reassembly |
-| `ferrumtty-state` | Cloneable bounded remote terminal states for SSP history reconstruction |
-| `ferrumtty-runtime` | Deterministic timers, queues, retransmission, and host actions |
-| `ferrumtty-terminal` | Terminal lifecycle and input encoding |
-| `ferrumtty-predict` | Non-authoritative local prediction overlay |
-| `ferrumtty-client` | UDP and local-console command-line application |
-| `ferrumtty-lab` | Black-box compatibility probes and synthetic fixtures |
+| `fernomade-wire` | Fragment framing, bounded Protobuf decoding, and compression |
+| `fernomade-crypto` | Session-key ownership and OCB3 packet envelopes |
+| `fernomade-session` | State numbers, acknowledgements, replay handling, and reassembly |
+| `fernomade-state` | Cloneable bounded remote terminal states for SSP history reconstruction |
+| `fernomade-runtime` | Deterministic timers, queues, retransmission, and host actions |
+| `fernomade-terminal` | Terminal lifecycle and input encoding |
+| `fernomade-predict` | Non-authoritative local prediction overlay |
+| `fernomade-client` | UDP and local-console command-line application |
+| `fernomade-lab` | Black-box compatibility probes and synthetic fixtures |
 
 The embeddable API is described in [docs/EMBEDDING.md](docs/EMBEDDING.md).
 
 ## Compatibility
 
-The checked-in laboratory verifies FerrumTTY against Debian
+The checked-in laboratory verifies FerNomade against Debian
 `mosh-server 1.4.0-1+b1` on arm64. It exercises bidirectional state exchange,
 packet loss, retransmission, reordering, and UDP rebinding.
 
 ```console
-$ ./lab/verify-ferrumtty-to-standard-server.sh
-standard server exchanged FerrumTTY state: ... roamed=true
+$ ./lab/verify-fernomade-to-standard-server.sh
+standard server exchanged FerNomade state: ... roamed=true
 ```
 
 See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for the pinned artifact and
@@ -197,7 +198,7 @@ $ cargo deny check
 Run the real PTY lifecycle check:
 
 ```console
-$ cargo build --package ferrumtty-client
+$ cargo build --package fernomade-client
 $ ./lab/verify-terminal-restoration.exp
 ```
 
@@ -207,7 +208,7 @@ Create a self-contained release archive:
 $ ./scripts/package-release.sh 0.1.0 aarch64-apple-darwin
 ```
 
-The archive contains `ferrumtty`, a `mosh-client` compatibility copy, the
+The archive contains `fernomade`, a `mosh-client` compatibility copy, the
 license, copyright notice, third-party notices, and a SHA-256 checksum.
 
 ### GitHub releases
@@ -216,7 +217,7 @@ Pushing a semantic version tag builds native archives for Linux x86_64/arm64,
 macOS x86_64/arm64, and Windows x86_64, then publishes them to a GitHub Release:
 
 ```console
-$ git tag -a v0.1.0 -m "FerrumTTY 0.1.0"
+$ git tag -a v0.1.0 -m "FerNomade 0.1.0"
 $ git push origin v0.1.0
 ```
 
@@ -234,7 +235,7 @@ platform build prevents the GitHub Release from being created.
 
 ## License and independence
 
-FerrumTTY is licensed under [GPL-3.0-only](LICENSE). It is an independent
+FerNomade is licensed under [GPL-3.0-only](LICENSE). It is an independent
 implementation and is not affiliated with or endorsed by the Mosh
 project. The copyright holder's additional-licensing policy is described in
 [the project governance document](GOVERNANCE.md). Mosh is a registered

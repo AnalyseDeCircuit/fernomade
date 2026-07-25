@@ -56,7 +56,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $executable = (Resolve-Path "target/${{ matrix.target }}/release/ferrumtty.exe").Path
+          $executable = (Resolve-Path "target/${{ matrix.target }}/release/fernomade.exe").Path
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $dumpbin = & $vswhere -latest -products * -find "**/Hostx64/x64/dumpbin.exe" |
             Select-Object -First 1
@@ -77,7 +77,7 @@ jobs:
           }
       - uses: actions/upload-artifact@v7
         with:
-          name: ferrumtty-${{ matrix.target }}
+          name: fernomade-${{ matrix.target }}
           path: |
             dist/*.tar.gz
             dist/*.sha256
@@ -89,7 +89,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          pattern: ferrumtty-*
+          pattern: fernomade-*
           path: release-assets
           merge-multiple: true
       - name: Create GitHub release
@@ -100,4 +100,4 @@ jobs:
           release-assets/*
           --verify-tag
           --generate-notes
-          --title "FerrumTTY ${GITHUB_REF_NAME}"
+          --title "FerNomade ${GITHUB_REF_NAME}"

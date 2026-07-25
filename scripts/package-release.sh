@@ -11,15 +11,15 @@ fi
 
 readonly version=$1
 readonly target=$2
-readonly archive_name="ferrumtty-${version}-${target}"
+readonly archive_name="fernomade-${version}-${target}"
 readonly staging_root="dist/${archive_name}"
 
 case ${target} in
-    *-windows-*) readonly executable_name=ferrumtty.exe ;;
-    *) readonly executable_name=ferrumtty ;;
+    *-windows-*) readonly executable_name=fernomade.exe ;;
+    *) readonly executable_name=fernomade ;;
 esac
 
-cargo build --locked --release --package ferrumtty-client --target "${target}"
+cargo build --locked --release --package fernomade-client --target "${target}"
 rm -rf "${staging_root}"
 mkdir -p "${staging_root}"
 cp "target/${target}/release/${executable_name}" "${staging_root}/"

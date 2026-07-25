@@ -1,6 +1,6 @@
 # Compatibility
 
-FerrumTTY has been tested against the unmodified Debian `mosh-server` package
+FerNomade has been tested against the unmodified Debian `mosh-server` package
 `1.4.0-1+b1` on arm64. The laboratory pins the Debian image, snapshot date, and
 package installation in `lab/mosh-server-1.4.0/Containerfile`. The tested
 server executable has SHA-256 digest
@@ -69,7 +69,7 @@ uses a screen diff when both parsers end at a ground boundary; incomplete UTF-8
 or control sequences remain conservatively undelivered.
 
 The mosh-go comparison baseline is commit
-`8dca5c67ec8e09f71a4dc8eda9216f2f4ee7ec0f` from 2026-04-05. FerrumTTY keeps
+`8dca5c67ec8e09f71a4dc8eda9216f2f4ee7ec0f` from 2026-04-05. FerNomade keeps
 its bounded replay window, conservative 1214-byte outbound fragmentation,
 structured errors, pause/resume events, and graceful SSP shutdown because
 those are robustness or host-contract extensions. Its receiver accepts the

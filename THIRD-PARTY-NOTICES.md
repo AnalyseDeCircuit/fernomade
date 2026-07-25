@@ -1,6 +1,6 @@
 # Third-party notices
 
-FerrumTTY depends on the Rust packages below. The exact resolved versions and
+FerNomade depends on the Rust packages below. The exact resolved versions and
 checksums are authoritative in `Cargo.lock`. This inventory was generated from
 the locked production workspace on 2026-07-11. No dependency is licensed under
 GPL or AGPL.

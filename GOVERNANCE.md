@@ -1,21 +1,21 @@
-# FerrumTTY Project Governance
+# FerNomade Project Governance
 
 ## Stewardship
 
-FerrumTTY is maintained by AnalyseDeCircuit, who is currently the sole
-copyright holder of the original FerrumTTY source code.
+FerNomade is maintained by AnalyseDeCircuit, who is currently the sole
+copyright holder of the original FerNomade source code.
 
 The maintainer has final responsibility for project direction, releases,
 contribution acceptance, compatibility claims, and clean-room compliance.
 
 ## Licensing
 
-Public copies of FerrumTTY in this repository are licensed under
+Public copies of FerNomade in this repository are licensed under
 GPL-3.0-only, as stated in `LICENSE`. Nothing in this governance document
 changes or restricts the rights already granted under that license.
 
 The maintainer, acting as the copyright holder, reserves the right to offer
-the original FerrumTTY code under additional licenses for products owned or
+the original FerNomade code under additional licenses for products owned or
 controlled by the maintainer, including direct library integration into those
 products. Any additional license must be granted separately and does not
 change the GPL-3.0-only license of public copies unless explicitly stated.
@@ -34,14 +34,14 @@ transfer copyright.
 
 ## 中文说明
 
-FerrumTTY 由 AnalyseDeCircuit 维护，其目前是 FerrumTTY 原创源代码的唯一
+FerNomade 由 AnalyseDeCircuit 维护，其目前是 FerNomade 原创源代码的唯一
 版权所有者。
 
-本仓库公开提供的 FerrumTTY 仍采用 `GPL-3.0-only` 许可证。本治理文件不
+本仓库公开提供的 FerNomade 仍采用 `GPL-3.0-only` 许可证。本治理文件不
 修改或限制该许可证已经授予的任何权利。
 
 项目维护者以版权所有者身份，保留为其拥有或控制的产品提供额外许可证的
-权利，包括将 FerrumTTY 作为库直接集成到这些产品中。额外许可证必须单独
+权利，包括将 FerNomade 作为库直接集成到这些产品中。额外许可证必须单独
 授予；除非另有明确声明，否则不会改变公开副本的 `GPL-3.0-only` 许可。
 
 该保留权利只适用于维护者拥有版权的内容。第三方依赖及其他外部权利人的

@@ -3,11 +3,11 @@
 # This script verifies each network control in a fresh, disposable container.
 set -eu
 
-readonly SERVER_IMAGE="${FERRUMTTY_LAB_SERVER_IMAGE:-ferrumtty-lab/mosh-server:1.4.0-arm64}"
-readonly IPV6_NETWORK="${FERRUMTTY_LAB_IPV6_NETWORK:-ferrumtty-ipv6}"
-readonly IPV6_SUBNET="${FERRUMTTY_LAB_IPV6_SUBNET:-fd42:726f:616d::/64}"
-readonly TEST_MTU="${FERRUMTTY_LAB_MTU:-1200}"
-readonly TEST_SECONDARY_ADDRESS="${FERRUMTTY_LAB_SECONDARY_ADDRESS:-198.51.100.10/32}"
+readonly SERVER_IMAGE="${FERNOMADE_LAB_SERVER_IMAGE:-fernomade-lab/mosh-server:1.4.0-arm64}"
+readonly IPV6_NETWORK="${FERNOMADE_LAB_IPV6_NETWORK:-fernomade-ipv6}"
+readonly IPV6_SUBNET="${FERNOMADE_LAB_IPV6_SUBNET:-fd42:726f:616d::/64}"
+readonly TEST_MTU="${FERNOMADE_LAB_MTU:-1200}"
+readonly TEST_SECONDARY_ADDRESS="${FERNOMADE_LAB_SECONDARY_ADDRESS:-198.51.100.10/32}"
 
 run_network_admin() {
     docker run --rm --cap-add NET_ADMIN --entrypoint /bin/sh "${SERVER_IMAGE}" -eu -c "$1"

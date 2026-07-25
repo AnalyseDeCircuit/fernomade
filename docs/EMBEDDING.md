@@ -1,6 +1,6 @@
 # Embedding contract
 
-`ferrumtty-runtime` is the platform-independent host boundary. It owns session
+`fernomade-runtime` is the platform-independent host boundary. It owns session
 convergence, acknowledgements, retransmission timing, heartbeat timing, input
 bounds, and the ephemeral key after construction. It does not open sockets,
 read clocks, inspect terminal devices, or start SSH.

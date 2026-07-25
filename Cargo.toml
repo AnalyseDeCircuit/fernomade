@@ -1,14 +1,14 @@
 [workspace]
 members = [
-    "crates/ferrumtty-client",
-    "crates/ferrumtty-crypto",
-    "crates/ferrumtty-lab",
-    "crates/ferrumtty-predict",
-    "crates/ferrumtty-runtime",
-    "crates/ferrumtty-session",
-    "crates/ferrumtty-state",
-    "crates/ferrumtty-terminal",
-    "crates/ferrumtty-wire",
+    "crates/fernomade-client",
+    "crates/fernomade-crypto",
+    "crates/fernomade-lab",
+    "crates/fernomade-predict",
+    "crates/fernomade-runtime",
+    "crates/fernomade-session",
+    "crates/fernomade-state",
+    "crates/fernomade-terminal",
+    "crates/fernomade-wire",
 ]
 resolver = "3"
 

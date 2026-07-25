@@ -3,19 +3,19 @@
 # This script passes an observed key and packet only through an in-memory pipe.
 set -eu
 
-readonly SERVER_IMAGE="${FERRUMTTY_LAB_SERVER_IMAGE:-ferrumtty-lab/mosh-server:1.4.0-arm64}"
-readonly SERVER_PORT="${FERRUMTTY_LAB_SERVER_PORT:-60001}"
-readonly CLIENT_PACKET_INDEX="${FERRUMTTY_LAB_CLIENT_PACKET_INDEX:-2}"
+readonly SERVER_IMAGE="${FERNOMADE_LAB_SERVER_IMAGE:-fernomade-lab/mosh-server:1.4.0-arm64}"
+readonly SERVER_PORT="${FERNOMADE_LAB_SERVER_PORT:-60001}"
+readonly CLIENT_PACKET_INDEX="${FERNOMADE_LAB_CLIENT_PACKET_INDEX:-2}"
 
 docker run --rm -i --cap-add NET_RAW \
-    --env FERRUMTTY_LAB_SERVER_PORT="${SERVER_PORT}" \
-    --env FERRUMTTY_LAB_CLIENT_PACKET_INDEX="${CLIENT_PACKET_INDEX}" \
+    --env FERNOMADE_LAB_SERVER_PORT="${SERVER_PORT}" \
+    --env FERNOMADE_LAB_CLIENT_PACKET_INDEX="${CLIENT_PACKET_INDEX}" \
     --entrypoint /bin/sh "${SERVER_IMAGE}" -seu <<'LAB_SCRIPT' \
-    | cargo run --quiet --package ferrumtty-lab -- verify-client-packet
-readonly server_port=${FERRUMTTY_LAB_SERVER_PORT}
-readonly client_packet_index=${FERRUMTTY_LAB_CLIENT_PACKET_INDEX}
-readonly capture_file=/tmp/ferrumtty-packet.pcap
-readonly client_capture_file=/tmp/ferrumtty-client-packet.pcap
+    | cargo run --quiet --package fernomade-lab -- verify-client-packet
+readonly server_port=${FERNOMADE_LAB_SERVER_PORT}
+readonly client_packet_index=${FERNOMADE_LAB_CLIENT_PACKET_INDEX}
+readonly capture_file=/tmp/fernomade-packet.pcap
+readonly client_capture_file=/tmp/fernomade-client-packet.pcap
 readonly network_headers_bytes=48
 readonly pcap_global_header_bytes=24
 readonly pcap_record_header_bytes=16
@@ -24,7 +24,7 @@ tcpdump -i any -U -w "${capture_file}" udp port "${server_port}" >/dev/null 2>&1
 capture_pid=$!
 sleep 1
 startup_output=$(/usr/bin/mosh-server new -p "${server_port}" -- /bin/sh -lc \
-    'printf "FERRUMTTY-SYNTHETIC\n"; sleep 5' 2>/dev/null)
+    'printf "FERNOMADE-SYNTHETIC\n"; sleep 5' 2>/dev/null)
 connect_fields=$(printf '%s\n' "${startup_output}" \
     | awk '/^MOSH CONNECT / { print $3, $4; exit }')
 unset startup_output

@@ -1,6 +1,6 @@
 # Conservative prediction policy
 
-FerrumTTY prediction is a terminal-local overlay. It cannot mutate protocol
+FerNomade prediction is a terminal-local overlay. It cannot mutate protocol
 state, acknowledged state, the authoritative terminal model, or outgoing input.
 
 Eligibility is intentionally narrow:
@@ -33,6 +33,6 @@ Controls, resize, paste, mouse, focus, and unsupported edits act as barriers
 and require authoritative reconciliation before prediction resumes.
 
 Diagnostics expose only counts of offered, displayed, and reconciled actions.
-They never contain input bytes or terminal content. FerrumTTY cannot observe a
+They never contain input bytes or terminal content. FerNomade cannot observe a
 remote program's termios `ECHO` flag, so it does not claim reliable automatic
 password-field detection; unsupported or ambiguous input remains unpredicted.

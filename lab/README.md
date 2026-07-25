@@ -2,7 +2,7 @@
 
 The laboratory runs unmodified distribution binaries as external black-box
 oracles. It never copies their source, tests, fixtures, or implementation
-structure into FerrumTTY.
+structure into FerNomade.
 
 ## Standard server image
 
@@ -18,15 +18,15 @@ Build the image:
 ```sh
 docker build \
   --file lab/mosh-server-1.4.0/Containerfile \
-  --tag ferrumtty-lab/mosh-server:1.4.0-arm64 \
+  --tag fernomade-lab/mosh-server:1.4.0-arm64 \
   lab/mosh-server-1.4.0
 ```
 
 Inspect the installed package and executable identity:
 
 ```sh
-docker run --rm --entrypoint /usr/local/bin/ferrumtty-server-identity \
-  ferrumtty-lab/mosh-server:1.4.0-arm64
+docker run --rm --entrypoint /usr/local/bin/fernomade-server-identity \
+  fernomade-lab/mosh-server:1.4.0-arm64
 ```
 
 The identity command does not launch a session or expose a session key.
@@ -36,7 +36,7 @@ the announcement as a command argument because process listings may expose it:
 
 ```sh
 printf '%s\n' "$EPHEMERAL_ANNOUNCEMENT" \
-  | cargo run --quiet --package ferrumtty-lab -- verify-connect
+  | cargo run --quiet --package fernomade-lab -- verify-connect
 ```
 
 Run the checked-in startup and fault-injection smoke tests:
@@ -47,7 +47,7 @@ sh lab/verify-netem.sh
 sh lab/verify-network-controls.sh
 sh lab/verify-standard-client-packet.sh
 sh lab/verify-standard-server-packet.sh
-sh lab/verify-ferrumtty-to-standard-server.sh
+sh lab/verify-fernomade-to-standard-server.sh
 expect lab/verify-terminal-restoration.exp
 ```
 

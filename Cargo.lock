@@ -203,21 +203,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "ferrumtty-client"
+name = "fernomade-client"
 version = "0.0.0"
 dependencies = [
  "crossterm",
  "ctrlc",
- "ferrumtty-crypto",
- "ferrumtty-predict",
- "ferrumtty-runtime",
- "ferrumtty-terminal",
+ "fernomade-crypto",
+ "fernomade-predict",
+ "fernomade-runtime",
+ "fernomade-terminal",
  "signal-hook",
  "zeroize",
 ]
 
 [[package]]
-name = "ferrumtty-crypto"
+name = "fernomade-crypto"
 version = "0.0.0"
 dependencies = [
  "aes",
@@ -227,63 +227,63 @@ dependencies = [
 ]
 
 [[package]]
-name = "ferrumtty-lab"
+name = "fernomade-lab"
 version = "0.0.0"
 dependencies = [
  "aes",
  "base64",
- "ferrumtty-crypto",
- "ferrumtty-session",
- "ferrumtty-wire",
+ "fernomade-crypto",
+ "fernomade-session",
+ "fernomade-wire",
  "flate2",
  "ocb3",
  "zeroize",
 ]
 
 [[package]]
-name = "ferrumtty-predict"
+name = "fernomade-predict"
 version = "0.0.0"
 
 [[package]]
-name = "ferrumtty-runtime"
+name = "fernomade-runtime"
 version = "0.0.0"
 dependencies = [
- "ferrumtty-crypto",
- "ferrumtty-session",
- "ferrumtty-wire",
+ "fernomade-crypto",
+ "fernomade-session",
+ "fernomade-wire",
 ]
 
 [[package]]
-name = "ferrumtty-session"
+name = "fernomade-session"
 version = "0.0.0"
 dependencies = [
- "ferrumtty-crypto",
- "ferrumtty-state",
- "ferrumtty-wire",
+ "fernomade-crypto",
+ "fernomade-state",
+ "fernomade-wire",
 ]
 
 [[package]]
-name = "ferrumtty-state"
+name = "fernomade-state"
 version = "0.0.0"
 dependencies = [
- "ferrumtty-wire",
+ "fernomade-wire",
  "vt100",
  "vte",
 ]
 
 [[package]]
-name = "ferrumtty-terminal"
+name = "fernomade-terminal"
 version = "0.0.0"
 dependencies = [
  "crossterm",
- "ferrumtty-wire",
+ "fernomade-wire",
  "rustix",
  "vt100",
  "vte",
 ]
 
 [[package]]
-name = "ferrumtty-wire"
+name = "fernomade-wire"
 version = "0.0.0"
 dependencies = [
  "flate2",

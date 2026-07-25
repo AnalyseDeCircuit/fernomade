@@ -17,9 +17,9 @@ RUN printf '%s\n' \
         tcpdump \
     && rm -rf /var/lib/apt/lists/*
 
-COPY ferrumtty-server-identity /usr/local/bin/ferrumtty-server-identity
+COPY fernomade-server-identity /usr/local/bin/fernomade-server-identity
 
-RUN chmod 0755 /usr/local/bin/ferrumtty-server-identity
+RUN chmod 0755 /usr/local/bin/fernomade-server-identity
 
 ENV LANG=C.UTF-8
 ENV TERM=xterm-256color
