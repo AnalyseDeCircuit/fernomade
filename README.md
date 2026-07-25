@@ -6,7 +6,7 @@
 
   <p>
     <img alt="Rust 1.85+" src="https://img.shields.io/badge/Rust-1.85%2B-b7410e?logo=rust">
-    <img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
+    <img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue">
     <img alt="macOS, Linux, Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-333">
     <img alt="mosh-server 1.4.0" src="https://img.shields.io/badge/tested%20with-mosh--server%201.4.0-orange">
   </p>
@@ -209,7 +209,8 @@ $ ./scripts/package-release.sh 0.1.0 aarch64-apple-darwin
 ```
 
 The archive contains `fernomade`, a `mosh-client` compatibility copy, the
-license, copyright notice, third-party notices, and a SHA-256 checksum.
+license, copyright and attribution notices, third-party notices, and a SHA-256
+checksum.
 
 ### GitHub releases
 
@@ -230,13 +231,13 @@ platform build prevents the GitHub Release from being created.
 - [Independent implementation policy](docs/CLEAN_ROOM.md)
 - [Embedding contract](docs/EMBEDDING.md)
 - [Prediction policy](docs/PREDICTION.md)
-- [Project governance and additional licensing](GOVERNANCE.md)
+- [Project governance](GOVERNANCE.md)
+- [Attribution notice](NOTICE)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 ## License and independence
 
-FerNomade is licensed under [GPL-3.0-only](LICENSE). It is an independent
-implementation and is not affiliated with or endorsed by the Mosh
-project. The copyright holder's additional-licensing policy is described in
-[the project governance document](GOVERNANCE.md). Mosh is a registered
-trademark of its respective owner.
+FerNomade is licensed under [Apache-2.0](LICENSE). Attribution information is
+recorded in [NOTICE](NOTICE). It is an independent implementation and is not
+affiliated with or endorsed by the Mosh project. Mosh is a registered trademark
+of its respective owner.

@@ -6,7 +6,7 @@
 
   <p>
     <img alt="Rust 1.85+" src="https://img.shields.io/badge/Rust-1.85%2B-b7410e?logo=rust">
-    <img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-blue">
+    <img alt="Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue">
     <img alt="macOS、Linux、Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-333">
     <img alt="mosh-server 1.4.0" src="https://img.shields.io/badge/tested%20with-mosh--server%201.4.0-orange">
   </p>
@@ -196,8 +196,8 @@ $ ./lab/verify-terminal-restoration.exp
 $ ./scripts/package-release.sh 0.1.0 aarch64-apple-darwin
 ```
 
-归档包含 `fernomade`、`mosh-client` 兼容副本、许可证、版权声明、第三方
-通知和 SHA-256 校验和。
+归档包含 `fernomade`、`mosh-client` 兼容副本、许可证、版权与归属声明、
+第三方通知和 SHA-256 校验和。
 
 ### GitHub 发布
 
@@ -218,11 +218,12 @@ Release 创建。
 - [独立实现政策](docs/CLEAN_ROOM.md)
 - [嵌入契约](docs/EMBEDDING.md)
 - [预测策略](docs/PREDICTION.md)
-- [项目治理与额外许可](GOVERNANCE.md)
+- [项目治理](GOVERNANCE.md)
+- [归属声明](NOTICE)
 - [第三方通知](THIRD-PARTY-NOTICES.md)
 
 ## 许可证与独立性
 
-FerNomade 采用 [GPL-3.0-only](LICENSE) 许可证。它是独立实现，
-与 Mosh 项目不存在关联，也未获得其认可。版权所有者的额外许可政策详见
-[项目治理文件](GOVERNANCE.md)。Mosh 是其相应权利人的注册商标。
+FerNomade 采用 [Apache-2.0](LICENSE) 许可证，归属信息记录在
+[NOTICE](NOTICE) 中。它是独立实现，与 Mosh 项目不存在关联，也未获得其
+认可。Mosh 是其相应权利人的注册商标。

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 
 use crate::ocb_probe::decode_hex;
 use crate::protobuf_probe::inspect_transport_plaintext;

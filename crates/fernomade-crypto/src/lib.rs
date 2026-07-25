@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: Apache-2.0
 
 //! Authenticated datagram envelopes derived from RFC 7253 and clean-room tests.
 

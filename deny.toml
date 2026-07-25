@@ -17,17 +17,6 @@ allow = [
     "Unicode-3.0",
     "Zlib",
 ]
-exceptions = [
-    { allow = ["GPL-3.0-only"], crate = "fernomade-client" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-crypto" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-lab" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-predict" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-runtime" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-session" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-terminal" },
-    { allow = ["GPL-3.0-only"], crate = "fernomade-wire" },
-]
-
 [sources]
 unknown-git = "deny"
 unknown-registry = "deny"
