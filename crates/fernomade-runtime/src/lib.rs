@@ -457,6 +457,7 @@ impl SessionRuntime {
             return Vec::new();
         }
         self.udp_binding_generation = self.udp_binding_generation.saturating_add(1);
+        self.reset_path_estimates();
         self.last_send = None;
         vec![
             SessionAction::UdpBindingChanged(self.udp_binding_generation),
@@ -487,11 +488,19 @@ impl SessionRuntime {
         }
     }
 
+    fn reset_path_estimates(&mut self) {
+        self.round_trip_milliseconds = None;
+        self.smoothed_round_trip_milliseconds = None;
+        self.round_trip_variation_milliseconds = 0;
+        self.retransmit_milliseconds = INITIAL_RETRANSMIT_MILLISECONDS;
+    }
+
     fn resume_state(&mut self, now: MonotonicTime) {
         if self.lifecycle == SessionLifecycle::Cancelled {
             return;
         }
         self.lifecycle = SessionLifecycle::Running;
+        self.reset_path_estimates();
         self.last_receive = now;
         // A resumed or rebound transport should probe immediately with its existing SSP state.
         self.last_send = None;

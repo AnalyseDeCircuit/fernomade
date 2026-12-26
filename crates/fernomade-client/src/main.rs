@@ -108,7 +108,7 @@ fn run(config: &ClientConfig) -> Result<(), AppError> {
     }
     let logger = DiagnosticLogger::new(config.verbosity);
     logger.write_startup(config);
-    let socket = connect_socket(&config.endpoint)?;
+    let mut socket = connect_socket(&config.endpoint)?;
     let termination_requested = install_termination_flag()?;
     let title_policy = if config.title_no_prefix {
         TitlePolicy::PreserveRemote
@@ -123,7 +123,7 @@ fn run(config: &ClientConfig) -> Result<(), AppError> {
         terminal_size().map_err(|error| format!("{}: {error}", text(Text::TerminalSizeFailed)))?;
     runtime.queue_resize(columns, rows);
     let clean_shutdown = event_loop(
-        &socket,
+        &mut socket,
         &mut runtime,
         &mut terminal,
         started_at,
@@ -183,8 +183,26 @@ fn connect_socket(endpoint: &str) -> Result<UdpSocket, String> {
     ))
 }
 
+fn route_unavailable(error: &io::Error) -> bool {
+    use io::ErrorKind::*;
+    matches!(
+        error.kind(),
+        NetworkDown | NetworkUnreachable | HostUnreachable | AddrNotAvailable | NotConnected
+    )
+}
+
+fn rebind(socket: &mut UdpSocket, runtime: &mut SessionRuntime) {
+    let Ok(peer) = socket.peer_addr() else {
+        return;
+    };
+    if let Ok(next) = connect_socket(&peer.to_string()) {
+        *socket = next;
+        let _ = runtime.notify_udp_rebound();
+    }
+}
+
 fn event_loop(
-    socket: &UdpSocket,
+    socket: &mut UdpSocket,
     runtime: &mut SessionRuntime,
     terminal: &mut TerminalGuard,
     started_at: Instant,
@@ -215,6 +233,8 @@ fn event_loop(
             .saturating_sub(previous_poll.milliseconds())
             >= SUSPEND_DETECTION_MILLISECONDS
         {
+            reconcile_prediction(terminal, &mut predictor)?;
+            rebind(socket, runtime);
             runtime.resume(now);
         }
         previous_poll = now;
@@ -231,7 +251,11 @@ fn event_loop(
             Ok(false) => {}
             Err(error) => break Err(error),
         }
-        predictor.set_round_trip_milliseconds(runtime.round_trip_milliseconds());
+        if runtime.connection_state() == fernomade_runtime::ConnectionState::Interrupted {
+            predictor.set_round_trip_milliseconds(None);
+        } else {
+            predictor.set_round_trip_milliseconds(runtime.round_trip_milliseconds());
+        }
         if !runtime.shutdown_in_progress() {
             match drain_terminal(runtime, terminal, &mut predictor, &mut escape, started_at) {
                 Ok(true) => {
@@ -253,6 +277,18 @@ fn event_loop(
             Ok(actions) => actions,
             Err(error) => break Err(error),
         };
+        if !runtime.shutdown_in_progress()
+            && actions.iter().any(|action| {
+                matches!(
+                    action,
+                    SessionAction::ConnectionStateChanged(
+                        fernomade_runtime::ConnectionState::Interrupted
+                    )
+                )
+            })
+        {
+            rebind(socket, runtime);
+        }
         if let Err(error) = apply_actions(socket, terminal, &mut predictor, actions, logger) {
             break Err(error);
         }
@@ -299,7 +335,11 @@ fn drain_network(
     loop {
         let received = match socket.recv(receive_buffer) {
             Ok(received) => received,
-            Err(error) if error.kind() == io::ErrorKind::WouldBlock => return Ok(false),
+            Err(error)
+                if error.kind() == io::ErrorKind::WouldBlock || route_unavailable(&error) =>
+            {
+                return Ok(false);
+            }
             Err(error)
                 if error.kind() == io::ErrorKind::ConnectionRefused
                     && runtime.has_received_server_state() =>
@@ -489,10 +529,13 @@ fn apply_actions(
 ) -> Result<(), String> {
     for action in actions {
         match action {
-            SessionAction::SendDatagram(packet) => socket
-                .send(&packet)
-                .map(|_| ())
-                .map_err(|error| format!("{}: {error}", text(Text::SendFailed)))?,
+            SessionAction::SendDatagram(packet) => {
+                if let Err(error) = socket.send(&packet) {
+                    if !route_unavailable(&error) && error.kind() != io::ErrorKind::WouldBlock {
+                        return Err(format!("{}: {error}", text(Text::SendFailed)));
+                    }
+                }
+            }
             SessionAction::WriteTerminal(bytes) => {
                 reconcile_prediction(terminal, predictor)?;
                 terminal
@@ -500,6 +543,9 @@ fn apply_actions(
                     .map_err(|error| format!("{}: {error}", text(Text::TerminalWriteFailed)))?;
             }
             SessionAction::AcknowledgePrediction(value) => predictor.acknowledge(value),
+            SessionAction::ConnectionStateChanged(
+                fernomade_runtime::ConnectionState::Interrupted,
+            ) => reconcile_prediction(terminal, predictor)?,
             SessionAction::RemoteStateAdvanced(_)
             | SessionAction::ResizeTerminal { .. }
             | SessionAction::ConnectionStateChanged(_)
